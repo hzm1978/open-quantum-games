@@ -1,0 +1,5 @@
+category,circuits,shots_per_circuit,executions
+main_parameter_scan,7776,4096,31850496
+additional_noise_sensitivity_controls,1296,4096,5308416
+local_readout_calibration,96,4096,393216
+total,9168,4096,37552128

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+qiskit-ibm.json
+benchmarks/live_compile.json

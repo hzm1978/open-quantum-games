@@ -2,33 +2,32 @@
 
 Research project by Zhiming Huang, School of Economics and Management, Wuyi University.
 
-## Research focus
+## Research scope
+We investigate conditional expected-payoff distributions in randomized quantum matching pennies under local quantum channels. For independent Haar local directions, equality of the QQ, QC and CQ payoff laws is equivalent to equal singular values of the two-qubit correlation tensor. The project studies relaxation-induced restoration, local polarization, pure dephasing, and the distinction between distributional fairness and entanglement.
 
-We study conditional expected-payoff distributions in randomized quantum matching pennies under local quantum channels. For independent Haar-distributed local directions, equality of the QQ, QC and CQ payoff laws is equivalent to equal singular values of the two-qubit correlation tensor. The project investigates relaxation-induced restoration, the role of local polarization, the effects of additional pure dephasing, and the distinction between payoff-distribution fairness and entanglement.
+## Preliminary hardware evidence
+The archived experiments on IBM Fez and Kingston comprise 22 jobs, 1,996 circuits and 1,949,440 measurement shots. The largest completed circuit used six physical qubits (two system qubits and four ancillas); the six-qubit dephasing tomography circuits had 17 transpiled two-qubit gates and maximum depth 38. See [hardware summary](data/hardware_summary.csv).
 
-## Completed preliminary work
+Two complete sets of four-outcome counts (89 circuits each), with private job metadata removed, are included in [data](data/README.md). The point-estimate reproduction program verifies the dephasing contrast (0.2061794), opposite PPT eigenvalue signs (0.0473465 and -0.0404608), and a cross-state Wasserstein point upper bound (0.0095025). The archived approximate jointly adjusted upper bound is 0.0286771, below the prespecified 0.05 tolerance; conservative finite-sample certification was inconclusive. Later payoff distributions were inferred from tomography. These findings do not certify exact equality on hardware or exclude systematic errors.
 
-Experiments on IBM Fez and Kingston used up to six physical qubits (two system qubits and four ancillary qubits). The archived experiments comprise 22 jobs, 1,996 circuits and 1,949,440 measurement shots. The largest reported transpiled two-qubit gate count in the six-qubit dephasing experiment was 17 per tomography circuit (maximum depth 38). These figures describe the two-system-qubit proof of concept, not a large-scale algorithm.
+## Proposed many-body extension and resource benchmark
+A digital dissipative transverse-field Ising chain uses alternating system and resettable environment qubits. The main milestone is 32 system / 64 physical qubits; 48 system / 96 physical qubits is a conditional stretch goal. A 96-node path with 95 bidirectional CZ links was verified against an archived Kingston calibration snapshot, filtering out links with archived error >= 0.02 and nodes with readout error >= 0.10. The archived path is not a current backend target.
 
-- Generalized amplitude damping: theoretical recovery point and hardware evidence of reduced payoff-distribution distances.
-- Additional pure dephasing: prespecified contrast in longitudinal versus transverse correlations, with a positive approximate bootstrap interval.
-- Equal ideal correlation tensors: independent mixed-state preparations with opposite PPT signs and approximate cross-state payoff-distribution equivalence under a prespecified tolerance. Conservative finite-sample joint certification was inconclusive.
+The [offline compilation benchmark](benchmarks/offline_compile.csv) uses explicit CZ/native-single-qubit decompositions and a dependency schedule on that path, including SWAP routing. For 96 physical qubits it gives 616/1232/1848 CZ gates at 1/2/3 steps and CZ depths 18/33/48. The 54 small-system density-matrix checks agree with an independent Kraus-channel reference to 4.04e-14. No 96-qubit hardware job or live Qiskit transpilation has been performed. Current calibration, reset support, achievable precision and actual resource use must be verified.
 
-Later payoff distributions were inferred from tomography rather than directly sampled over all Haar strategies. Statistical intervals are conditional on the stated measurement model and do not exclude systematic hardware errors. See the preliminary results table in this repository.
+The [research proposal](research_proposal.md) and [workload model](benchmarks/workload.csv) support a five-hour request: 37,552,128 planned executions, about 3.72 hours at IBM's baseline estimate and 4.76 hours in a conservative sensitivity scenario. No quantum advantage is assumed.
 
-## Proposed extension
+## Reproduce locally (no QPU use)
 
-Investigate interacting open-system registers of 8, 16 and 32 system qubits, with 48 system qubits as a stretch goal. The working resource model is up to one reusable environment ancilla per system qubit, yielding a target of 64 physical qubits and a conditional stretch target of 96. These are proposals, not completed benchmarks. See [research proposal](research_proposal.md).
+    python -m pip install -r requirements.txt
+    python code/reproduce_preliminary.py
+    python code/discord_fairness_check.py
+    python code/manybody_compile.py
+    python code/validate_manybody.py
 
-## Reproducibility
+For actual backend-target compilation only, with an existing IBM account:
 
-This initial public repository is a selected research record, not the complete private experimental archive. The numerical cross-check in `code/discord_fairness_check.py` uses NumPy and does not submit jobs or require IBM credentials. Run it from the repository root after installing the requirements:
+    python -m pip install qiskit qiskit-ibm-runtime
+    python code/manybody_compile.py --qiskit --backend ibm_kingston
 
-```bash
-python -m pip install -r requirements.txt
-python code/discord_fairness_check.py
-```
-
-The script writes a numerical validation CSV. The experiment summary in `data/` records completed hardware work separately from future goals. The manuscript is in preparation; no publication or quantum speedup is claimed.
-
-Full research materials can be requested from the author. No credentials or private author records are included.
+The compile script has no job submission path. See [benchmark notes](benchmarks/README.md). The full private research archive and manuscript are not included; the selected public files are sufficient to reproduce these point estimates and offline benchmarks. Manuscript in preparation; no publication, IBM endorsement or quantum speedup is claimed.

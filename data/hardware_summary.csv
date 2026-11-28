@@ -1,0 +1,8 @@
+run,backend,jobs,circuits,shots,RU
+smoke_results,ibm_fez,1,46,5888,0.055267
+pilot_analyzed,ibm_fez,14,1316,673792,3.349633
+scan_v2_results,ibm_fez,3,282,347136,1.593084
+focus_v2_results,ibm_kingston,1,76,303104,1.353269
+purification_compare_results,ibm_kingston,1,98,163840,0.746206
+dephasing_v1_results,ibm_kingston,1,89,182272,0.827432
+equal_tensor_v1_results,ibm_kingston,1,89,273408,1.221698
