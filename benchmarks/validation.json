@@ -1,7 +1,28 @@
 {
-  "type": "local numerical and historical archive checks only",
+  "type": "local numerical, historical archive and researcher-supplied backend-target compile-only checks",
   "hardware_jobs_submitted": 0,
-  "live_qiskit_transpilation": "not performed",
+  "live_qiskit_transpilation": {
+    "status": "15 representative conditions compiled according to uploaded results",
+    "backend": "ibm_kingston",
+    "source_file": "live_compile.json",
+    "archived_file": "live_compile_kingston.json",
+    "source_sha256": "47fb40857d036d61ea6722f05802eff7c2a5543599eb3088dc0fd73b929afe9d",
+    "physical_widths": [
+      8,
+      16,
+      32,
+      64,
+      96
+    ],
+    "steps": [
+      1,
+      2,
+      3
+    ],
+    "checked": "layout, CZ counts, reset counts, measure counts",
+    "hardware_jobs_submitted": 0,
+    "limitations": "No version, timestamp, final layout, full-grid compilation or hardware execution metrics in the supplied file."
+  },
   "density_matrix_cases": 54,
   "max_abs_density_matrix_element_error": 4.030353892027068e-14,
   "archived_topology_check": "PASS",

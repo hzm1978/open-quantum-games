@@ -10,8 +10,8 @@ The alternating system/environment path embeds the circuit using explicit SWAPs 
 
 ## Milestones and scientific tests
 1. 8 and 16 system qubits: verify local channel, interaction and tensor estimators, compare with exact methods where feasible and matrix-product/tensor-network references where appropriate.
-2. 32 system / 64 physical qubits: main milestone, validate current backend layout and compile, test correlation-dependent payoff statistics and effects of dissipation for one digital step before increasing depth.
-3. 48 system / 96 physical qubits: conditional stretch goal after precision, reset performance and gate-error tests at smaller scales. A connected historical layout and decomposition exist, but hardware fidelity and current backend availability are unverified.
+2. 32 system / 64 physical qubits: main milestone, refresh and validate the backend layout before execution, test correlation-dependent payoff statistics and effects of dissipation for one digital step before increasing depth.
+3. 48 system / 96 physical qubits: conditional stretch goal after precision, reset performance and gate-error tests at smaller scales. A connected historical layout has been used successfully in representative backend-target compilation. Hardware execution fidelity and availability at the time of the future experiments remain unverified.
 4. Repeat measurements across calibration periods, report statistical intervals, residual anisotropy, systematic-error sensitivity, classical comparison error, transpiled gate counts/depth and billed QPU time. Use staged go/no-go criteria: if readout-corrected observables do not distinguish prespecified control contrasts or compilation shows unacceptable overhead, prioritize smaller or shallower circuits. No post hoc assertion of exact equality or quantum advantage.
 5. Release reproducible research software and documented data; prepare a peer-reviewed manuscript.
 
@@ -25,4 +25,4 @@ References:
 - IBM workload usage estimate: https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimate-job-run-time
 
 ## Current status
-The completed hardware proof of concept used at most six physical qubits and 17 two-qubit gates per six-qubit dephasing tomography circuit. The new many-body study is at the offline compilation and small-system simulation stage. Actual current-backend transpilation and all many-body QPU execution remain pending. No new QPU usage was incurred for this benchmark.
+The completed hardware proof of concept used at most six physical qubits and 17 two-qubit gates per six-qubit dephasing tomography circuit. The new many-body study has completed offline compilation, small-system simulation, and representative Qiskit backend-target transpilation on ibm_kingston (15 conditions, 8–96 physical qubits, 1–3 digital steps). For 96 physical qubits the transpiled CZ counts are 616/1232/1848, total depths 88/161/234, and two-qubit depths 18/33/48. See [compile-only result](benchmarks/live_compile_kingston.json). This is a compilation milestone, not a hardware execution milestone; the full parameter grid and all many-body QPU execution remain pending. No QPU usage was incurred for this compilation. The five-hour budget remains a workload-based planning estimate, not a measured many-body runtime.
