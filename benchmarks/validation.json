@@ -1,0 +1,27 @@
+{
+  "type": "local numerical and historical archive checks only",
+  "hardware_jobs_submitted": 0,
+  "live_qiskit_transpilation": "not performed",
+  "density_matrix_cases": 54,
+  "max_abs_density_matrix_element_error": 4.030353892027068e-14,
+  "archived_topology_check": "PASS",
+  "preliminary_counts_reconstruction": {
+    "dephasing_contrast": 0.2061793968110508,
+    "linear_ppt": [
+      0.04734652799311014,
+      -0.040460769416391755
+    ],
+    "cross_W1_point_upper": 0.009502469805040922
+  },
+  "discord_validation": {
+    "states": 10000,
+    "max_abs_A_error": 2.7755575615628914e-16,
+    "max_abs_B_error": 2.636779683484747e-16,
+    "max_isotropy_residual": 4.163336342344337e-16
+  },
+  "workload_hours": {
+    "baseline_350us": 3.717568,
+    "scenario_420us": 4.447748266666667,
+    "scenario_450us": 4.760682666666666
+  }
+}
